@@ -83,10 +83,15 @@
          grid.querySelectorAll('.hex-tile').forEach(tile=>{
            const x=Number(tile.dataset.x),y=Number(tile.dataset.y);
            const dx=x-lastX,dy=y-lastY;
+           /* A compact radial cluster around the pointer — never a trail or line. */
            const distance=Math.hypot(dx,dy);
-           const lift=Math.max(0,1-distance/155);
-           tile.classList.toggle('is-raised',lift>.08);
-           tile.style.transform=lift>.08?'translateY('+(-Math.round(lift*17))+'px) scale('+(1+lift*.08)+')':'';
+           const radius=132;
+           const lift=Math.max(0,1-distance/radius);
+           const active=distance<radius;
+           tile.classList.toggle('is-raised',active);
+           tile.style.transform=active
+             ? 'translate3d(0,'+(-Math.round(5+lift*19))+'px,0) scale('+(1+lift*.13)+')'
+             : '';
          });
          moveFrame=0;
        });
